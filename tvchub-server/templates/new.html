@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New Repository - tvchub</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        h1 { border-bottom: 1px solid #30363d; padding-bottom: 16px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-info img { width: 32px; height: 32px; border-radius: 50%; }
+        .breadcrumb { margin-bottom: 16px; }
+        form { background: #161b22; padding: 24px; border-radius: 6px; border: 1px solid #30363d; }
+        label { display: block; margin-bottom: 8px; font-weight: 500; }
+        input[type="text"] { width: 100%; padding: 10px 12px; background: #0d1117; border: 1px solid #30363d; border-radius: 6px; color: #c9d1d9; font-size: 14px; box-sizing: border-box; }
+        input[type="text"]:focus { outline: none; border-color: #58a6ff; }
+        button { margin-top: 16px; padding: 10px 20px; background: #238636; color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+        button:hover { background: #2ea043; }
+        .hint { font-size: 12px; color: #8b949e; margin-top: 8px; }
+        .btn { display: inline-block; padding: 8px 16px; background: #238636; color: white; border-radius: 6px; }
+        .btn:hover { background: #2ea043; text-decoration: none; }
+        .btn-outline { background: transparent; border: 1px solid #30363d; color: #c9d1d9; }
+        .btn-outline:hover { background: #30363d; }
+        .owner-prefix { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+        .owner-prefix span { color: #8b949e; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="/">tvchub</a> / <strong>new</strong>
+        </div>
+        <div class="user-info">
+            {% match user %}
+            {% when Some with (u) %}
+            {% if !u.avatar_url.is_empty() %}
+            <img src="{{ u.avatar_url }}" alt="{{ u.username }}">
+            {% endif %}
+            <span>{{ u.username }}</span>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+            {% when None %}
+            {% endmatch %}
+        </div>
+    </div>
+
+    <h1>Create a new repository</h1>
+
+    <form action="/new" method="POST">
+        {% match user %}
+        {% when Some with (u) %}
+        <div class="owner-prefix">
+            <span>{{ u.username }} /</span>
+        </div>
+        {% when None %}
+        {% endmatch %}
+        <label for="name">Repository name</label>
+        <input type="text" id="name" name="name" placeholder="my-project" required pattern="[a-zA-Z0-9_-]+" />
+        <div class="hint">Use letters, numbers, dashes, and underscores only.</div>
+        <button type="submit">Create repository</button>
+    </form>
+</body>
+</html>

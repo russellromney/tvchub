@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ owner }}/{{ name }} - tvchub</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        h1 { border-bottom: 1px solid #30363d; padding-bottom: 16px; margin-bottom: 8px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-info img { width: 32px; height: 32px; border-radius: 50%; }
+        .breadcrumb { margin-bottom: 16px; }
+        .clone-box { background: #161b22; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-family: monospace; border: 1px solid #30363d; }
+        .commit-info { background: #161b22; padding: 16px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #30363d; }
+        .commit-info .hash { color: #8b949e; font-family: monospace; font-size: 12px; }
+        .commit-info .message { margin-top: 8px; }
+        .file-list { list-style: none; padding: 0; border: 1px solid #30363d; border-radius: 6px; }
+        .file-list li { padding: 12px 16px; border-bottom: 1px solid #30363d; display: flex; align-items: center; }
+        .file-list li:last-child { border-bottom: none; }
+        .file-list li:hover { background: #161b22; }
+        .file-list .icon { margin-right: 12px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 16px; padding: 8px 0; border-bottom: 2px solid transparent; }
+        .nav a.active { border-bottom-color: #f78166; color: #c9d1d9; }
+        .empty { color: #8b949e; padding: 40px; text-align: center; }
+        .btn { display: inline-block; padding: 8px 16px; background: #238636; color: white; border-radius: 6px; }
+        .btn:hover { background: #2ea043; text-decoration: none; }
+        .btn-outline { background: transparent; border: 1px solid #30363d; color: #c9d1d9; }
+        .btn-outline:hover { background: #30363d; }
+        .owner-badge { color: #8b949e; font-size: 12px; margin-left: 8px; padding: 2px 6px; border: 1px solid #30363d; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="/">tvchub</a> / <a href="/{{ owner }}">{{ owner }}</a> / <strong>{{ name }}</strong>
+            {% if is_owner %}<span class="owner-badge">yours</span>{% endif %}
+        </div>
+        <div class="user-info">
+            {% match user %}
+            {% when Some with (u) %}
+            {% if !u.avatar_url.is_empty() %}
+            <img src="{{ u.avatar_url }}" alt="{{ u.username }}">
+            {% endif %}
+            <span>{{ u.username }}</span>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+            {% when None %}
+            <a href="/login" class="btn">Sign in with GitHub</a>
+            {% endmatch %}
+        </div>
+    </div>
+
+    <h1>{{ name }}</h1>
+    {% if !description.is_empty() %}
+    <p style="color: #8b949e; margin-top: -8px;">{{ description }}</p>
+    {% endif %}
+
+    <div class="nav">
+        <a href="/{{ owner }}/{{ name }}" class="active">Code</a>
+        <a href="/{{ owner }}/{{ name }}/commits">Commits</a>
+    </div>
+
+    <div class="clone-box">
+        <strong>Clone:</strong> tvc clone {{ clone_url }}
+    </div>
+
+    {% match commit %}
+    {% when Some with (c) %}
+    <div class="commit-info">
+        <div class="hash">{{ c.short_hash }} by {{ c.author }}</div>
+        <div class="message">{{ c.message }}</div>
+    </div>
+    {% when None %}
+    {% endmatch %}
+
+    {% if tree.is_empty() %}
+    <div class="empty">
+        This repository is empty. Push some code to get started!
+        <br><br>
+        <code style="background: #161b22; padding: 8px 12px; border-radius: 4px;">
+            tvc push {{ clone_url }}
+        </code>
+    </div>
+    {% else %}
+    <ul class="file-list">
+        {% for entry in tree %}
+        <li>
+            {% if entry.is_dir %}
+            <span class="icon">📁</span>
+            <a href="/{{ owner }}/{{ name }}/tree/{{ entry.hash }}">{{ entry.name }}/</a>
+            {% else %}
+            <span class="icon">📄</span>
+            <a href="/{{ owner }}/{{ name }}/blob/{{ entry.hash }}">{{ entry.name }}</a>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html>

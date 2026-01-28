@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{{ filename }} - {{ owner }}/{{ name }} - tvchub</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #0d1117; color: #c9d1d9; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        h1 { border-bottom: 1px solid #30363d; padding-bottom: 16px; font-size: 18px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .user-info { display: flex; align-items: center; gap: 12px; }
+        .user-info img { width: 32px; height: 32px; border-radius: 50%; }
+        .breadcrumb { margin-bottom: 16px; }
+        .code-box { background: #161b22; border: 1px solid #30363d; border-radius: 6px; overflow: auto; }
+        .code-box pre { margin: 0; padding: 16px; font-family: "SF Mono", Consolas, monospace; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+        .binary-notice { padding: 40px; text-align: center; color: #8b949e; }
+        .btn { display: inline-block; padding: 8px 16px; background: #238636; color: white; border-radius: 6px; }
+        .btn:hover { background: #2ea043; text-decoration: none; }
+        .btn-outline { background: transparent; border: 1px solid #30363d; color: #c9d1d9; }
+        .btn-outline:hover { background: #30363d; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="breadcrumb">
+            <a href="/">tvchub</a> / <a href="/{{ owner }}">{{ owner }}</a> / <a href="/{{ owner }}/{{ name }}">{{ name }}</a> / <strong>{{ filename }}</strong>
+        </div>
+        <div class="user-info">
+            {% match user %}
+            {% when Some with (u) %}
+            {% if !u.avatar_url.is_empty() %}
+            <img src="{{ u.avatar_url }}" alt="{{ u.username }}">
+            {% endif %}
+            <span>{{ u.username }}</span>
+            <a href="/logout" class="btn btn-outline">Logout</a>
+            {% when None %}
+            <a href="/login" class="btn">Sign in with GitHub</a>
+            {% endmatch %}
+        </div>
+    </div>
+
+    <h1>{{ filename }}</h1>
+
+    <div class="code-box">
+        {% if is_binary %}
+        <div class="binary-notice">{{ content }}</div>
+        {% else %}
+        <pre>{{ content }}</pre>
+        {% endif %}
+    </div>
+</body>
+</html>

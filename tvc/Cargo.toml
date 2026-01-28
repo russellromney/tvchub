@@ -1,0 +1,17 @@
+[package]
+name = "tvc"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "tvc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tvc"
+path = "src/main.rs"
+
+[dependencies]
+sha256 = "1.6.0"
+zstd = "0.13.3"
+ureq = "3"

@@ -1,0 +1,37 @@
+# Environment
+.env
+.env.local
+
+# Rust build artifacts
+target/
+**/target/
+Cargo.lock
+
+# Database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Repos storage (local dev)
+repos/
+
+# Test repos (local dev artifacts)
+test-repo/
+test-repo2/
+clone-test/
+clone-test2/
+checkout-test/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Fly.io
+.fly/
